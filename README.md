@@ -1,0 +1,1 @@
+//TODO: Describir que hace cada variable y demas.
