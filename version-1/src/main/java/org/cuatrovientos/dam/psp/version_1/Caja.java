@@ -8,14 +8,13 @@ public class Caja implements Runnable {
 	}
 	
 	public void run() {
-		System.out.println("HILO INICIADO: " + Thread.currentThread().getName());
 		do {
 			if (cola.cuantosClientesHay() != 0) {
 				//La razon de estas dos variables es para que no se queden mirando a la cola todo el tiempo
 				int cantidadDeProductosQueQuedan = cola.ObtenerCantidadDeProductosDePrimerCliente();
 				int cantidadDeProductosYaEscaneados = 0;
 				int cantidadDeTiempoEntreEscaneo;
-				System.out.println(Thread.currentThread().getName() + "Recibi un cliente con: " + cantidadDeProductosQueQuedan);
+				System.out.println(Thread.currentThread().getName() + " Recibi un cliente con " + cantidadDeProductosQueQuedan);
 				//Hacer que tarde 5 segundos por 5 productos, y que pare despues de 5 productos O que se quede sin productos.
 					do {
 						try {
@@ -37,6 +36,6 @@ public class Caja implements Runnable {
 				cola.ClienteCobrado();
 				System.out.println("Acabo de atender a un cliente.");
 			}
-		} while (1 == 1); //Cuando debe parar???
+		} while (true); //En el ejercicio no hay una condicion para parar a si que va infinitamente.
 	}
 }

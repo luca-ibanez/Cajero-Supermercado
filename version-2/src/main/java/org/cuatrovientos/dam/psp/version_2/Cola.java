@@ -12,7 +12,7 @@ public class Cola {
 	
 	public synchronized void ClienteVinoACola(Cliente clienteQueVino) {
 		listaDeClientes.add(clienteQueVino);
-		System.out.println("¡Un cliente a venido! Tengo " + listaDeClientes.size() + " clientes en total.");
+		System.out.println("¡Un cliente ha venido! Tengo " + listaDeClientes.size() + " clientes en total.");
 	}
 	
 	public synchronized void ClienteCobrado() {
@@ -23,7 +23,9 @@ public class Cola {
 		return listaDeClientes.size();
 	}
 	
-	public synchronized int ObtenerCantidadDeProductosDePrimerCliente() {
-		return listaDeClientes.get(0).cantidadProductos;
+	public synchronized Cliente AtiendoAlPrimerCliente() {
+		Cliente clienteADarAAtender = listaDeClientes.get(0);
+		listaDeClientes.remove(0);
+		return clienteADarAAtender;
 	}
 }

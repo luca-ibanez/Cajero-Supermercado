@@ -15,7 +15,6 @@ public class Mundo implements Runnable {
 		listaDeColas = listaDeColasDada;
 	}
 	
-	//Preguntar a que se refiere con "el cliente decide de antemano a qué caja dirigirse"
 	public void run() {
 		scheduler.scheduleAtFixedRate(() -> {
 			for (int i = 0; i < Configuracion.cuantosClientesSeCreanPorVez; i++) {
@@ -24,4 +23,6 @@ public class Mundo implements Runnable {
 			}
 		}, 0, Configuracion.cadaCuantoSeCreanClientes, TimeUnit.MINUTES);
 	}
+	
+	//En el ejercicio no hay una condicion para parar a si que va infinitamente.
 }
